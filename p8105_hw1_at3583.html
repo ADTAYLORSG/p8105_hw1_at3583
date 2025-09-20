@@ -353,9 +353,41 @@ display: none;
 </div>
 
 
-<p>R Markdown Document – HW</p>
-<div id="section-1" class="section level1">
-<h1>Section 1</h1>
+<pre class="r"><code># install.packages(&quot;moderndive&quot;)  # run once in the Console, not during knit
+library(moderndive)
+library(tidyverse)
+library(lubridate)
+
+# Load dataset
+data(&quot;early_january_weather&quot;, package = &quot;moderndive&quot;)</code></pre>
+<div id="r-markdown-document-hw-1" class="section level1">
+<h1>R Markdown Document – HW 1</h1>
+</div>
+<div id="problem-1" class="section level1">
+<h1>Problem 1</h1>
+</div>
+<div id="focuses-on-the-use-of-inline-r-code-plotting-and-behavior-of-ggplot." class="section level1">
+<h1>Focuses on the use of inline R code, plotting and behavior of
+ggplot.</h1>
+</div>
+<div id="code-below-allows-for-the-dowload-penguins-dataset-to-be-ran-in-console." class="section level1">
+<h1>Code below allows for the dowload penguins dataset to be ran in
+console.</h1>
+</div>
+<div id="load-and-review-dataset-early_january_weather." class="section level1">
+<h1>Load and review dataset early_january_weather.</h1>
+<p>summary(early_january_weather)</p>
+</div>
+<div id="summary-of-early-january-weather-dataset" class="section level1">
+<h1><strong>Summary of Early January Weather Dataset</strong></h1>
+</div>
+<div id="the-early-jauary-weather-dataset-contains-a-total-of-15-columns-and-358-rows.-the-min-max-median-mean-1st-and-3rd-quantiles-are-meaured-for-the-variables-in-the-datasetorigin-year-month-day-hour-temp-dewp-humid-wind_dir-wind_speed-wind_gust-precip-pressure-visib-time_hour.-for-the-month-of-janurary-in-year-2013.-the-mean-temprature-for-this-time-frame-is-39.02" class="section level1">
+<h1>The early jauary weather dataset contains a total of 15 columns and
+358 rows. The min, max, median mean, 1st and 3rd quantiles are meaured
+for the variables in the
+dataset:<code>origin, year, month, day, hour, temp, dewp, humid, wind_dir, wind_speed, wind_gust, precip, pressure, visib, time_hour</code>.
+for the month of janurary in year 2013. The mean temprature for this
+time frame is 39.02</h1>
 </div>
 
 

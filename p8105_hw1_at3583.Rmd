@@ -5,4 +5,35 @@ output: html_document
 
 R Markdown Document -- HW 
 
-# Section 1 
+# Problem 1
+# Focuses on the use of inline R code, plotting and behavior of ggplot.
+
+
+# Code below allows for the dowload penguins dataset to be ran in console.
+install.packages("moderndive", repos "https://cloud.r-project.org")
+
+library(moderndive)
+library(tidyverse)
+library(lubridate)
+
+
+# Load and review dataset early_january_weather.
+
+data("early_january_weather")
+summary(early_january_weather)
+
+
+```{r, include=FALSE}
+# This code chuck prepares the document and is hidden the final document
+names(early_january_weather)
+nrow(early_january_weather)
+ncol(early_january_weather)
+mean(early_january_weather$temp, na.rm = TRUE)
+```
+
+# **Summary of Early January Weather Dataset**
+
+# The early jauary weather dataset contains a total of `r ncol(early_january_weather)` columns and `rnrow(early_january_weather)` rows. The min, max, median mean, 1st and 3rd quantiles are meaured for the variables `r names(c(early_january_wather)` for the month of janurary in year 2013. The mean temprature for this time frame is `r mean(early_january_weather$temp, na.rm = TRUE)`
+
+
+
