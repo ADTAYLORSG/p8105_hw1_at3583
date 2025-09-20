@@ -3,23 +3,28 @@ title: "p8105_hw1_at3583"
 output: html_document
 ---
 
-R Markdown Document -- HW 
+```{r setup, message=FALSE}
+# install.packages("moderndive")  # run once in the Console, not during knit
+library(moderndive)
+library(tidyverse)
+library(lubridate)
+
+# Load dataset
+data("early_january_weather", package = "moderndive")
+```
+
+
+# R Markdown Document -- HW 1
 
 # Problem 1
 # Focuses on the use of inline R code, plotting and behavior of ggplot.
 
 
 # Code below allows for the dowload penguins dataset to be ran in console.
-install.packages("moderndive", repos "https://cloud.r-project.org")
-
-library(moderndive)
-library(tidyverse)
-library(lubridate)
 
 
 # Load and review dataset early_january_weather.
 
-data("early_january_weather")
 summary(early_january_weather)
 
 
@@ -33,7 +38,7 @@ mean(early_january_weather$temp, na.rm = TRUE)
 
 # **Summary of Early January Weather Dataset**
 
-# The early jauary weather dataset contains a total of `r ncol(early_january_weather)` columns and `rnrow(early_january_weather)` rows. The min, max, median mean, 1st and 3rd quantiles are meaured for the variables `r names(c(early_january_wather)` for the month of janurary in year 2013. The mean temprature for this time frame is `r mean(early_january_weather$temp, na.rm = TRUE)`
+# The early jauary weather dataset contains a total of `r ncol(early_january_weather)` columns and `r nrow(early_january_weather)` rows. The min, max, median mean, 1st and 3rd quantiles are meaured for the variables in the dataset:`` `r paste(names(early_january_weather), collapse = ", ")` ``. for the month of janurary in year 2013. The mean temprature for this time frame is `r mean(early_january_weather$temp, na.rm = TRUE, 1)`
 
 
 
