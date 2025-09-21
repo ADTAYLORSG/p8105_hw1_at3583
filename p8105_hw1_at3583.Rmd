@@ -112,7 +112,7 @@ mean(pull(df, positive))
 mean(pull(df, char_vect))
 mean(pull(df, factor_vect))
 ```
-Summary: The mean of each data frame differs by type. The numeric mean `sample_size_norm` is `r round(mean(df$sample_size_norm), 2)` and the logical mean `positive` is `r round(mean(df$positive), 2)`(proportion TRUE). Means for `char_vect` and `factor_vect` fail because they are non-numeric and text strings cannot be averaged. 
+Summary: The mean of each data frame differs by type. The numeric mean `sample_size_norm` is *`r round(mean(df$sample_size_norm), 2)`* and the logical mean `positive` is *`r round(mean(df$positive), 2)`* (proportion TRUE). Means for `char_vect` and `factor_vect` fail because they are non-numeric and text strings cannot be averaged. 
 
 ## C) Dataframe Means -- with as.numeric() Conversions
 
@@ -127,7 +127,7 @@ mean(as.numeric(df$positive))
 mean(as.numeric(df$char_vect))     
 mean(as.numeric(df$factor_vect))
 ```
-Summary: After converting with `as.numeric()` numeric conversions, the logical mean `positive` is `r round(mean(as.numeric(df$positive)), 2)`;  and the mean of `factor_vect` is `r round(mean(as.numeric(df$factor_vect)), 2)`, which reflects the average of the integer codes for its levels and has no meaningful interpretation. Mean of `char_vect` is `r mean(as.numeric(df$char_vect), na.rm = TRUE)`, which is `NA` since words cannot be coerced. because variables cannot be averaged.
+Summary: After converting with `as.numeric()` numeric conversions, the logical mean `positive` is *`r round(mean(as.numeric(df$positive)), 2)`*, and the mean of `factor_vect` is *`r round(mean(as.numeric(df$factor_vect)), 2)`*, which reflects the average of the integer codes for its levels and has no meaningful interpretation. Mean of `char_vect` is *`r mean(as.numeric(df$char_vect), na.rm = TRUE)`*, since words cannot be coerced.
 
 
 
