@@ -1,12 +1,18 @@
 ---
 title: "p8105_hw1_at3583"
-author: "Alexandria Taylor"
-date: "`r Sys.Date()`"
+author: "Alexandria D. Taylor," 
+date: "September 20, 2025"
 output: github_document
 ---
 
-```{r setup, message=FALSE}
-# install.packages("moderndive")  # run once in the Console, not during knit
+```{r setup, include=FALSE}
+# run install.packages("moderndive") once in Console, not during knit
+knitr::opts_chunk$set(
+echo = TRUE,
+message = FALSE,
+warning = FALSE
+)
+
 library(moderndive)
 library(tidyverse)
 
@@ -14,28 +20,31 @@ library(tidyverse)
 data("early_january_weather", package = "moderndive")
 ```
 
+
 # ***Problem 1***
 
-```{r}
-# Review summary of dataset
-summary(early_january_weather)
-```
-
-## A) Dataset for Early January Weather in NYC, 2013
+## A) Early January Weather in NYC, 2013
 
 ```{r, include=FALSE}
-# This code chuck prepares the document and is hidden the final document
+# This code chuck prepares the document and is hidden in knitted form
 names(early_january_weather)
 nrow(early_january_weather)
 ncol(early_january_weather)
 mean(early_january_weather$temp, na.rm = TRUE)
 ```
 
-### Summary: Early January Weather Dataset
+This dataset has the following characteristics:
 
-The `early_january_weather` dataset has a total of *`r ncol(early_january_weather)`* columns and *`r nrow(early_january_weather)`* rows. The variables in the dataset are: *`r paste(names(early_january_weather), collapse = ", ")`*. The measurements taken January 2013 in NYC shows a mean temperature for this time frame of *`r round(mean(early_january_weather$temp, na.rm = TRUE), 1)`*.
+- *`r nrow(early_january_weather)`* rows and *`r ncol(early_january_weather)`* columns  
+- Variables: *`r paste(names(early_january_weather), collapse = ", ")`*  
+- Mean temperature: **`r round(mean(early_january_weather$temp, na.rm = TRUE), 1)` °F**
 
-## B) Scatterplot of Early January Weather Dataset
+```{r}
+# Review summary of dataset
+summary(early_january_weather)
+```
+
+## B) Scatterplot -- Early January Weather in NYC, 2013
 
 ```{r scatterplot, message=FALSE, warning=FALSE}
 # Scatterplot using ggplot   
@@ -54,25 +63,32 @@ print (early_temp_plot)
 ggsave("tempvstimescatter.png", plot = early_temp_plot, width = 8, height = 5, dpi = 300)
 ```
 
-### Summary: Scatterplot of Early January Weather Dataset
+The scatterplot of `temp` versus `time_hour` shows daily temperature cycles, with temperature rising during the day and falling at night. This normal diurnal heating and cooling, creates wave-like patterns across each day. During early January, temperatures ranged from about *`r round(min(early_january_weather$temp, na.rm = TRUE), 1)` °F* to *`r round(max(early_january_weather$temp, na.rm = TRUE), 1)` °F*, with an average of *`r round(mean(early_january_weather$temp, na.rm = TRUE), 1)` °F*. 
 
-The scatterplot of `temp` versus `time_hour` shows daily temperature cycles, with temperature rising during the day and falling at night. This creates a normal diurnal heating and cooling, creating wave-like patterns across each day. During early January, temperatures ranged from about `r round(min(early_january_weather$temp, na.rm = TRUE), 1)` °F to `r round(max(early_january_weather$temp, na.rm = TRUE), 1)` °F, with an average of `r round(mean(early_january_weather$temp, na.rm = TRUE), 1)` °F. 
-
-Humidity, shown by color, is generally higher when temperatures are lower; for example, the mean humidity across all observations is `r round(mean(early_january_weather$humid, na.rm = TRUE), 2)`. The correlation between temperature and humidity `r round(cor(early_january_weather$temp, early_january_weather$humid, use = "complete.obs"), 2)`, confirms that colder periods tend to coincide with higher humidity, while warmer hours often correspond to drier air.
+Humidity, shown by color, is generally higher when temperatures are lower. For example, the mean humidity across all observations is *`r round(mean(early_january_weather$humid, na.rm = TRUE), 2)`*. The correlation between temperature and humidity *`r round(cor(early_january_weather$temp, early_january_weather$humid, use = "complete.obs"), 2)`*, confirms that colder periods tend to coincide with higher humidity, while warmer hours often correspond to drier air.
 
 # Problem 2
 
-## A) Data frames generated using tibble: normal distribution of sample size 10, logical vector, character vector and factor vector.
+## A) Data Frame Construction
+
+The tibble includes:
+
+- *sample_size_norm*: numeric random sample  
+- *positive*: logical vector (greater than 0)  
+- *char_vect*: character vector (sampled words)  
+- *factor_vect*: factor with 3 levels  
 
 ```{r}
+
 set.seed(123) # for reproducibility
+
 df <- tibble(
   sample_size_norm = rnorm(10, mean = 0, sd = 1),
   positive = sample_size_norm > 0,
-  char_vect = sample(c("Alexandria","Awesome", "Brilliant", "Kind", "Courage", "Love", "Data", "Science"),
-                     size = 10,
-                     replace = TRUE
-                     ),
+  char_vect = sample(
+    c("Alexandria","Awesome", "Brilliant", "Kind", "Courage", "Love", "Data", "Science"),
+    size = 10, replace = TRUE
+),
   factor_vect = factor(
     sample(c("Low", "Medium","High"), size = 10, replace = TRUE),
     levels = c("Low", "Medium", "High")
@@ -81,7 +97,7 @@ df <- tibble(
 df
 ```
 
-## B.1) Dataframe Means -- Direct and Pull Methods 
+## B) Dataframe Means -- Direct and with pull()
 
 ```{r}
 # Means of each variable in data frame
@@ -96,16 +112,10 @@ mean(pull(df, positive))
 mean(pull(df, char_vect))
 mean(pull(df, factor_vect))
 ```
+Summary: The mean of each data frame differs by type. The numeric mean `sample_size_norm` is `r round(mean(df$sample_size_norm), 2)` and the logical mean `positive` is `r round(mean(df$positive), 2)`(proportion TRUE). Means for `char_vect` and `factor_vect` fail because they are non-numeric and text strings cannot be averaged. 
 
-### Summary: Computation of Means 
+## C) Dataframe Means -- with as.numeric() Conversions
 
-The results of computing the mean of each variable in the dataframe, differ by type.  For example, the mean of the numeric variable `sample_size_norm` is `r round(mean(df$sample_size_norm), 2)`, generates an output because the data are numeric.  
-
-The mean of the logical variable `positive` is `r round(mean(df$positive), 2)`, also generate an output because R treats `TRUE` as 1 and `FALSE` as 0. Therefore, the mean represents the proportion of `TRUE` values.
-
-However, taking the mean of the character variable `char_vect` and the factor variables `factor_vect` results in an error, since text strings cannot be averaged, and in categorical form. Thus, only numeric and logical variables produce means, while character and factor variables do not. Perhaps the application of the pull method or as.numeric can to help correct this. 
-
-```r
 ```{r, echo=TRUE, results='hide'}
 # Explicit conversion of variables, sample_size_norm does not apply here
 as.numeric(df$positive)   
@@ -117,11 +127,7 @@ mean(as.numeric(df$positive))
 mean(as.numeric(df$char_vect))     
 mean(as.numeric(df$factor_vect))
 ```
+Summary: After converting with `as.numeric()` numeric conversions, the logical mean `positive` is `r round(mean(as.numeric(df$positive)), 2)`;  and the mean of `factor_vect` is `r round(mean(as.numeric(df$factor_vect)), 2)`, which reflects the average of the integer codes for its levels and has no meaningful interpretation. Mean of `char_vect` is `r mean(as.numeric(df$char_vect), na.rm = TRUE)`, which is `NA` since words cannot be coerced. because variables cannot be averaged.
 
-### Summary: As.Numeric Means 
 
-With the `as.numeric()` numeric conversions, the mean of *positive* is *`r round(mean(as.numeric(df$positive)), 2)`*, and the mean of *factor_vect* is *`r round(mean(as.numeric(df$factor_vect)), 2)`*, reflecting the average of the integer codes for its levels. However, the mean of *char_vect* is *`r mean(as.numeric(df$char_vect), na.rm = TRUE)`* (which is `NA`), because variables cannot be averaged.
 
-The explicit conversion of variables using `as.numeric()`, converted the logical value (`positive`) to 1s and 0s, the character variables (`char_vect`) to `NA`, and the factor variables (`factor_vect`) to integer codes `Low = 1`, `Medium = 2`, and `High = 3`. This method was not applied to the the numeric variable *`sample_size_norm`* as the data is already in numeric form.
-
-This displays why numeric and logical means work, why characters fail, and why factor means technically “work” after coercion but generally have no useful interpretation.
