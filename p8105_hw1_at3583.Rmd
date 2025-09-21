@@ -1,26 +1,27 @@
 ---
 title: "p8105_hw1_at3583"
-output: html_document
+author: "Alexandria Taylor"
+date: "`r Sys.Date()`"
+output: github_document
 ---
 
 ```{r setup, message=FALSE}
 # install.packages("moderndive")  # run once in the Console, not during knit
 library(moderndive)
 library(tidyverse)
-library(lubridate)
 
 # Load dataset
 data("early_january_weather", package = "moderndive")
 ```
 
-# Problem 1
+# ***Problem 1***
 
 ```{r}
 # Review summary of dataset
 summary(early_january_weather)
 ```
 
-# ***A) Dataset for Early January Weather in NYC, 2013***
+## A) Dataset for Early January Weather in NYC, 2013
 
 ```{r, include=FALSE}
 # This code chuck prepares the document and is hidden the final document
@@ -30,12 +31,12 @@ ncol(early_january_weather)
 mean(early_january_weather$temp, na.rm = TRUE)
 ```
 
-# Summary of Early January Weather Dataset
+### Summary: Early January Weather Dataset
 
-The early january weather dataset contains a total of **`r ncol(early_january_weather)`** columns and **`r nrow(early_january_weather)`** rows. The variables in the dataset are: **`r paste(names(early_january_weather), collapse = ", ")`**.  
-These measurements were taken for **January 2013** with a mean temperature for this time frame of **`r round(mean(early_january_weather$temp, na.rm = TRUE), 1)`**.
+The `early_january_weather` dataset has a total of *`r ncol(early_january_weather)`* columns and *`r nrow(early_january_weather)`* rows. The variables in the dataset are: *`r paste(names(early_january_weather), collapse = ", ")`*. The measurements taken January 2013 in NYC shows a mean temperature for this time frame of *`r round(mean(early_january_weather$temp, na.rm = TRUE), 1)`*.
 
-# B) ***Scatterplort of Early January Weather Dataset***
+## B) Scatterplot of Early January Weather Dataset
+
 ```{r scatterplot, message=FALSE, warning=FALSE}
 # Scatterplot using ggplot   
 early_temp_plot <- ggplot(early_january_weather, aes(x = time_hour, y = temp, color = humid)) + geom_point(alpha =0.6) + 
@@ -53,7 +54,7 @@ print (early_temp_plot)
 ggsave("tempvstimescatter.png", plot = early_temp_plot, width = 8, height = 5, dpi = 300)
 ```
 
-# Summary Scatterplot of Early January Weather Dataset
+### Summary: Scatterplot of Early January Weather Dataset
 
 The scatterplot of `temp` versus `time_hour` shows daily temperature cycles, with temperature rising during the day and falling at night. This creates a normal diurnal heating and cooling, creating wave-like patterns across each day. During early January, temperatures ranged from about `r round(min(early_january_weather$temp, na.rm = TRUE), 1)` °F to `r round(max(early_january_weather$temp, na.rm = TRUE), 1)` °F, with an average of `r round(mean(early_january_weather$temp, na.rm = TRUE), 1)` °F. 
 
@@ -61,7 +62,8 @@ Humidity, shown by color, is generally higher when temperatures are lower; for e
 
 # Problem 2
 
-# A) Generate data fram using tibble: normal distribution of sample size 10, logical vector, character vector and factor vector.
+## A) Data frames generated using tibble: normal distribution of sample size 10, logical vector, character vector and factor vector.
+
 ```{r}
 set.seed(123) # for reproducibility
 df <- tibble(
@@ -71,10 +73,55 @@ df <- tibble(
                      size = 10,
                      replace = TRUE
                      ),
-  Factor_vect = factor(
+  factor_vect = factor(
     sample(c("Low", "Medium","High"), size = 10, replace = TRUE),
     levels = c("Low", "Medium", "High")
   )
 )
 df
 ```
+
+## B.1) Dataframe Means -- Direct and Pull Methods 
+
+```{r}
+# Means of each variable in data frame
+mean(df$sample_size_norm)
+mean(df$positive)
+mean(df$char_vect)
+mean(df$factor_vect)
+
+# Means of each variable using pull
+mean(pull(df, sample_size_norm))
+mean(pull(df, positive))
+mean(pull(df, char_vect))
+mean(pull(df, factor_vect))
+```
+
+### Summary: Computation of Means 
+
+The results of computing the mean of each variable in the dataframe, differ by type.  For example, the mean of the numeric variable `sample_size_norm` is `r round(mean(df$sample_size_norm), 2)`, generates an output because the data are numeric.  
+
+The mean of the logical variable `positive` is `r round(mean(df$positive), 2)`, also generate an output because R treats `TRUE` as 1 and `FALSE` as 0. Therefore, the mean represents the proportion of `TRUE` values.
+
+However, taking the mean of the character variable `char_vect` and the factor variables `factor_vect` results in an error, since text strings cannot be averaged, and in categorical form. Thus, only numeric and logical variables produce means, while character and factor variables do not. Perhaps the application of the pull method or as.numeric can to help correct this. 
+
+```r
+```{r, echo=TRUE, results='hide'}
+# Explicit conversion of variables, sample_size_norm does not apply here
+as.numeric(df$positive)   
+as.numeric(df$char_vect)     
+as.numeric(df$factor_vect)
+
+# Mean of as.numeric variables
+mean(as.numeric(df$positive))  
+mean(as.numeric(df$char_vect))     
+mean(as.numeric(df$factor_vect))
+```
+
+### Summary: As.Numeric Means 
+
+With the `as.numeric()` numeric conversions, the mean of *positive* is *`r round(mean(as.numeric(df$positive)), 2)`*, and the mean of *factor_vect* is *`r round(mean(as.numeric(df$factor_vect)), 2)`*, reflecting the average of the integer codes for its levels. However, the mean of *char_vect* is *`r mean(as.numeric(df$char_vect), na.rm = TRUE)`* (which is `NA`), because variables cannot be averaged.
+
+The explicit conversion of variables using `as.numeric()`, converted the logical value (`positive`) to 1s and 0s, the character variables (`char_vect`) to `NA`, and the factor variables (`factor_vect`) to integer codes `Low = 1`, `Medium = 2`, and `High = 3`. This method was not applied to the the numeric variable *`sample_size_norm`* as the data is already in numeric form.
+
+This displays why numeric and logical means work, why characters fail, and why factor means technically “work” after coercion but generally have no useful interpretation.
